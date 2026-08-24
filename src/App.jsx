@@ -5,6 +5,7 @@ import Results from "./components/Results"
 import { useQuiz } from "./hooks/useQuiz"
 import { fallbackQuestions } from "./data/fallbackQuestions"
 import { getQuestions } from "./services/questionService"
+import Timer from "./components/Timer"
 
 function App() {
   const [quizStarted, setQuizStarted] = useState(false)
@@ -44,9 +45,13 @@ function App() {
     nextQuestion,
     previousQuestion,
     restartQuiz,
+    timeRemaining,
+    timeTaken,
+    startQuiz,
   } = useQuiz(questions)
 
   const handleStart = () => {
+    startQuiz()
     setQuizStarted(true)
   }
 
@@ -136,6 +141,9 @@ function App() {
           <Results
             score={score}
             total={questions.length}
+            timeTaken={timeTaken}
+            questions={questions}
+            answers={answers}
             onRestart={handleRestart}
           />
         </section>
@@ -153,10 +161,14 @@ function App() {
                 </h1>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm text-slate-400">
-                {currentQuestion + 1} / {questions.length}
+              <div className="flex items-center gap-3">
+              <Timer seconds={timeRemaining} />
+
+                <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm text-slate-400">
+                  {currentQuestion + 1} / {questions.length}
+                </div>
               </div>
-            </div>
+                </div>
 
             <ProgressBar
               current={currentQuestion}
