@@ -25,7 +25,11 @@ function App() {
         setQuestions(data)
       } catch (error) {
         console.error("Failed to load questions:", error)
-        setQuestions(fallbackQuestions)
+        setQuestions(
+          [...fallbackQuestions]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 10)
+        )
         setUsingFallback(true)
       } finally {
         setLoading(false)
