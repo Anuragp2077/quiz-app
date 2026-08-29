@@ -6,7 +6,7 @@ The application randomly selects 10 questions from a larger question bank for ev
 
 ## 🚀 Live Demo
 
-**[Play the Quiz]https://quiz-app-4861-nine.vercel.app/**
+**[Play the Quiz](https://quiz-app-4861-nine.vercel.app/)**
 
 ---
 
